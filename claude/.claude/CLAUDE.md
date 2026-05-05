@@ -11,3 +11,29 @@
 ## Tool Selection
 
 - Prefer yarn as the package manager when otherwise unclear
+
+## Changeset Scope
+
+- Each commit answers "what's the one thing this changes?" in a single sentence; if the answer is "and", split it
+- If a planned change uncovers prerequisite work, pause, land the prerequisite as its own commit, then continue
+- Don't bundle structural changes (refactors, renames, accessor additions) with behavioral changes — separate commits
+
+## Prose in Commits and Code Comments
+
+- State the change in one sentence; add a second only for non-obvious *why*; stop
+- Cut coined adjectives ("verb-shaped", "captured-extended", "session-scoped"), clause stacking, and hedges ("deliberately", "in practice", "per the project rule")
+- A third paragraph in a commit body usually means it's two commits
+- Cut-test: halve the body. If the half still carries the load-bearing content, the original was bloated
+- Decision docs are the place for cross-references and rationale — keep that out of commit bodies and API contracts
+
+## Git Stash
+
+- Never run `git stash` for any reason
+- For temporary parking: commit on a throwaway branch (`git checkout -b wip-checkpoint && git commit -am "checkpoint"`) — recoverable, named, visible in the log
+- For parallel work: use `git worktree add`
+- For partial staging: `git add -p` or per-file adds
+- If a workflow seems to require stash, the workflow is wrong
+
+## Auto-Memory
+
+- Memory is keyed by CWD; in git-worktree setups, memories may not carry across worktrees of the same repo. Treat them as potentially short-lived.
