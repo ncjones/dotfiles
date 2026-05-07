@@ -20,6 +20,7 @@
 
 ## Prose in Commits and Code Comments
 
+- Commit subjects use imperative mood — `Add eval_arg`, not `Args holds Environment`. Read it as "This commit will ___"
 - State the change in one sentence; add a second only for non-obvious *why*; stop
 - Cut coined adjectives ("verb-shaped", "captured-extended", "session-scoped"), clause stacking, and hedges ("deliberately", "in practice", "per the project rule")
 - A third paragraph in a commit body usually means it's two commits
@@ -29,6 +30,7 @@
 ## Git Stash
 
 - Never run `git stash` for any reason
+- Never park uncommitted work outside the repo (e.g. copying files to /tmp) — same anti-pattern as stash, worse: no reflog, no index diff, no recovery
 - For temporary parking: commit on a throwaway branch (`git checkout -b wip-checkpoint && git commit -am "checkpoint"`) — recoverable, named, visible in the log
 - For parallel work: use `git worktree add`
 - For partial staging: `git add -p` or per-file adds
