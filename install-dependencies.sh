@@ -38,4 +38,4 @@ type brew &> /dev/null && brew install \
   socat
 
 type brew &> /dev/null && brew install --cask \
-  font-mplus-nerd-font
+  font-m+-nerd-font
