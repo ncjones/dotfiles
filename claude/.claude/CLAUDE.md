@@ -2,7 +2,10 @@
 
 ## Markdown Formatting
 
-- Headings use Title Case
+- Use Title Case for any named element — headings, bolded leading labels in
+  list items, table column headers, image/table/code captions, UI labels.
+  Sentence case for prose; bolded emphasis sentences stay sentence case. The test
+  is "is this a name?", not "is this bold?".
 - Add blank lines before and after headings
 - Add blank lines before and after lists
 - Avoid duplicate headings in the same document
@@ -17,6 +20,11 @@
 - Each commit answers "what's the one thing this changes?" in a single sentence; if the answer is "and", split it
 - If a planned change uncovers prerequisite work, pause, land the prerequisite as its own commit, then continue
 - Don't bundle structural changes (refactors, renames, accessor additions) with behavioral changes — separate commits
+- Every changed line must be required by the change. Don't reword comments,
+  headers or docs that are still true enough — a changed line tells the reviewer
+  something changed. Before committing, check each hunk of `git diff --cached`:
+  if the code isn't wrong or misleading without it, revert it
+- Docs state conventions, not inventories: a change that follows an existing convention doesn't touch the README
 
 ## Prose in Commits and Code Comments
 
