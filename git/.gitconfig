@@ -9,7 +9,7 @@
 [alias]
 	st = status --short --branch
 	graph = log --graph --all --decorate
-	graphs = log --graph --all --decorate --pretty=short
+	gs = log --graph --all --decorate --pretty=short
 	co = checkout
 	ci = commit --verbose
 	please = push --force-with-lease
