@@ -2,13 +2,12 @@
 
 set -e
 
-dir="${1:-.}"
-port=${2:-9090}
+port=${1:-9090}
 
-echo Starting Ruby HTTP server
+echo Starting HTTP Server
 echo
-echo "Dir:    $(cd ${dir} && pwd)"
+echo "Dir:    $(pwd)"
 echo "Server: http://localhost:${port}"
 echo
 
-ruby -run -e httpd "${dir}" -p "${port}"
+python3 -m http.server "${port}"
